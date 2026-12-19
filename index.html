@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doraemon &amp; Chucky AI</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="theme-home">
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="glow glow-blue"></span>
+    <span class="glow glow-red"></span>
+  </div>
+  <main id="home-screen" class="screen active">
+    <div class="window-shell">
+      <header class="window-topbar">
+        <div class="brand-mini">
+          <span>AI Companion</span>
+        </div>
+        <div class="status-pills">
+          <span id="status-gemini" class="status-pill">AI: Demo Mode</span>
+          <span id="status-eleven" class="status-pill">Voice: Loading</span>
+        </div>
+      </header>
+      <div class="home-layout">
+        <aside class="sidebar">
+          <nav class="side-nav" aria-label="Main navigation">
+            <button class="nav-btn active" type="button" aria-label="Home">
+              <span class="nav-icon-box">⌂</span>
+              <span class="nav-label">Home</span>
+            </button>
+            <button id="open-settings-home" class="nav-btn" type="button" aria-label="Settings">
+              <span class="nav-icon-box">⚙️</span>
+              <span class="nav-label">Settings</span>
+            </button>
+            <button id="open-about-home" class="nav-btn" type="button" aria-label="About">
+              <span class="nav-icon-box">i</span>
+              <span class="nav-label">About</span>
+            </button>
+          </nav>
+          <div class="sidebar-footer">
+            <p class="sidebar-quote">Two worlds.<br />One AI companion.</p>
+          </div>
+        </aside>
+        <section class="home-main">
+          <div class="hero-stage-characters" aria-hidden="true">
+            <img class="hero-bg-char left-char" src="/static/photo_2026-12-12_05-42-09.jpg" alt="" />
+            <img class="hero-bg-char right-char" src="/static/chucky.jpg" alt="" />
+          </div>
+          <div class="hero-title">
+            <h1>
+              <span class="title-doraemon">Doraemon</span>
+              <span class="title-amp">&amp;</span>
+              <span class="title-chucky">Chucky</span>
+              <span class="title-ai">AI</span>
+            </h1>
+            <p class="hero-subtitle">Two Worlds... One AI Companion</p>
+          </div>
+          <div class="choose-panel">
+            <div class="choose-header">
+              <h2>Choose Your Companion</h2>
+              <p>Select a character to start chatting</p>
+            </div>
+            <div class="cards-grid">
+              <button class="companion-card card-doraemon" type="button" data-select="doraemon">
+                <div class="card-avatar doraemon-avatar-sm">
+                  <img class="card-avatar-img" src="/static/photo_2026-12-12_05-42-09.jpg" alt="Doraemon" />
+                </div>
+                <h3>Doraemon</h3>
+                <p class="card-lang">Arabic - Iraqi / Fusha</p>
+                <span class="select-btn btn-blue">Chat Now</span>
+              </button>
+              <button class="companion-card card-chucky" type="button" data-select="chucky">
+                <div class="card-avatar chucky-avatar-sm">
+                  <img class="card-avatar-img" src="/static/chucky.jpg" alt="Chucky" />
+                </div>
+                <h3>Chucky</h3>
+                <p class="card-lang">English</p>
+                <span class="select-btn btn-red">Chat Now</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+<main id="chat-screen" class="screen">
+    <div class="window-shell">
+      <header class="chat-header">
+        <div class="header-left">
+          <button id="back-home-btn" class="icon-btn" type="button" aria-label="Back to home">←</button>
+          <div id="header-avatar" class="header-avatar"></div>
+          <div>
+            <h2 id="companion-title">Doraemon AI</h2>
+            <p id="companion-subtitle">Your Friendly Robot Companion</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="lang-select-wrap">
+            <select id="language-select" aria-label="Language">
+              <option value="iraqi">العربية (عراقي)</option>
+              <option value="fusha">العربية (فصحى)</option>
+            </select>
+          </div>
+          <button id="speaker-toggle-btn" class="icon-btn" type="button" aria-label="Toggle voice">🔊</button>
+          <button id="open-settings-chat" class="icon-btn" type="button" aria-label="Settings">⚙️</button>
+          <button id="clear-chat-btn" class="icon-btn" type="button" aria-label="Clear chat">⌫</button>
+        </div>
+      </header>
+      <section class="chat-body">
+        <div class="character-stage">
+          <img id="character-image" class="character-media" alt="Character" />
+          <video id="character-video" class="character-media hidden" loop muted playsinline preload="auto"></video>
+          <div id="character-visual" class="character-visual"></div>
+        </div>
+        <div class="chat-panel">
+          <div class="glowing-chat-frame">
+            <div id="messages-list" class="messages-list"></div>
+            <form id="text-input-form" class="text-input-drawer hidden">
+              <input id="text-input" type="text" autocomplete="off" placeholder="اكتب رسالتك هنا..." />
+              <button id="send-text-btn" class="send-btn" type="submit">إرسال</button>
+            </form>
+            <div class="stage-bottom-controls">
+              <div class="voice-bar">
+                <button id="mute-btn" class="bar-icon-btn" type="button" aria-label="Mute">🔊</button>
+                <div class="mic-cluster">
+                  <div id="waveform-left" class="waveform"></div>
+                  <button id="mic-btn" class="mic-btn" type="button" aria-label="Start listening">🎤</button>
+                  <div id="waveform-right" class="waveform"></div>
+                </div>
+                <button id="keyboard-toggle-btn" class="bar-icon-btn" type="button" aria-label="Toggle keyboard">⌨️</button>
+              </div>
+              <p id="voice-status" class="voice-status">Ready</p>
+            </div>
+          </div>
+          <div class="chat-bottom-badges">
+            <span id="stage-lang-badge" class="bottom-badge">Arabic (Iraqi)</span>
+            <span class="bottom-badge">Gemini AI</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+<div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settings-title">Settings</h2>
+        <button class="close-modal" type="button" data-close="settings-modal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <label>
+          Gemini API Key
+          <input id="cfg-gemini-key" type="password" autocomplete="off" />
+        </label>
+        <label>
+          ElevenLabs API Key
+          <input id="cfg-eleven-key" type="password" autocomplete="off" />
+        </label>
+        <div class="two-col">
+          <label>
+            Doraemon Voice ID
+            <input id="cfg-doraemon-voice" type="text" />
+          </label>
+          <label>
+            Chucky Voice ID
+            <input id="cfg-chucky-voice" type="text" />
+          </label>
+        </div>
+        <label>
+          Doraemon Voice Clip
+          <input id="upload-doraemon-voice" type="file" accept="audio/*" />
+          <span id="dora-voice-status">(Not uploaded)</span>
+        </label>
+        <label>
+          Chucky Voice Clip
+          <input id="upload-chucky-voice" type="file" accept="audio/*" />
+          <span id="chucky-voice-status">(Not uploaded)</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button id="save-settings-btn" class="select-btn btn-blue" type="button">Save Settings</button>
+      </div>
+    </div>
+  </div>
+  <div id="about-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="about-title">About</h2>
+        <button class="close-modal" type="button" data-close="about-modal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p>Doraemon &amp; Chucky AI brings two different personalities into one companion app.</p>
+        <p>Choose Doraemon for friendly Arabic conversations or Chucky for mischievous English chats.</p>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
